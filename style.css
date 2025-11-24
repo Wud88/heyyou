@@ -1,61 +1,62 @@
 body {
-    background: linear-gradient(135deg, #ffc1cc, #ffb3d9); /* deeper pastel pink gradient */
+    background: linear-gradient(135deg, #ffc1cc, #ffb3d9);
     font-family: 'Inter', sans-serif;
     display: flex;
     align-items: center;
     justify-content: center;
     height: 100vh;
     margin: 0;
-    color: #8B0000; /* richer muted purple for text */
+    padding: 20px; /* prevents cutoff on small phones */
+    color: #8B0000;
 }
 
 .container {
     text-align: center;
-    padding: 35px 45px;
-    background: rgba(255, 255, 255, 0.25); /* slightly darker glassy background */
+    padding: 28px 34px; /* slightly smaller padding for phones */
+    width: 100%;
+    max-width: 360px; /* prevents layout overflow */
+    background: rgba(255, 255, 255, 0.25);
     backdrop-filter: blur(10px);
     border-radius: 20px;
-    box-shadow: 0 0 35px rgba(255, 145, 175, 0.7); /* soft pastel shadow */
+    box-shadow: 0 0 35px rgba(255, 145, 175, 0.7);
 }
 
 .title {
-    font-size: 1.9rem;
-    letter-spacing: 1px;
-    margin-bottom: 20px;
-    color: #8B0000;
+    font-size: 1.8rem;
+    margin-bottom: 18px;
 }
 
 .inputs {
     display: flex;
-    gap: 15px;
+    gap: 12px; /* smaller gap */
     justify-content: center;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
 .digit {
-    width: 55px;
-    height: 60px;
-    font-size: 2rem;
+    width: 48px;      /* reduced to fit phones */
+    height: 55px;
+    font-size: 1.7rem;
     text-align: center;
     border-radius: 12px;
     border: none;
     outline: none;
-    background: rgba(255, 182, 193, 0.8); /* richer pastel pink */
+    background: rgba(255, 182, 193, 0.8);
     color: #8B0000;
     transition: all 0.2s ease;
 }
 
 .digit:focus {
-    background: rgba(255, 155, 180, 0.9); /* slightly darker pink on focus */
+    background: rgba(255, 155, 180, 0.9);
     box-shadow: 0 0 20px rgba(255, 145, 175, 0.6);
 }
 
 #unlockBtn {
-    padding: 14px 32px;
+    padding: 12px 28px;
     border: none;
     border-radius: 12px;
-    background: #f593b0; /* richer pastel pink button */
-    font-size: 1rem;
+    background: #f593b0;
+    font-size: 0.95rem;
     cursor: pointer;
     color: #8B0000;
     box-shadow: 0 0 20px rgba(245, 147, 176, 0.5);
@@ -68,8 +69,28 @@ body {
 }
 
 #message {
-    margin-top: 15px;
+    margin-top: 14px;
     height: 20px;
     font-size: 1rem;
-    color: #8B0000;
+}
+
+/* --- Extra responsiveness for the smallest screens --- */
+@media (max-width: 380px) {
+    .digit {
+        width: 42px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+
+    .inputs {
+        gap: 10px;
+    }
+
+    .title {
+        font-size: 1.6rem;
+    }
+
+    #unlockBtn {
+        padding: 10px 24px;
+    }
 }
