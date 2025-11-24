@@ -6,11 +6,19 @@ const msg = document.getElementById("message");
 
 // Move to next box automatically
 inputs.forEach((input, idx) => {
+
     input.addEventListener("input", () => {
         if (input.value.length === 1 && idx < inputs.length - 1) {
             inputs[idx + 1].focus();
         }
+        
     });
+    input.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && input.value === "" && idx > 0) {
+            inputs[idx - 1].focus();
+        }
+    });
+
 });
 
 // Unlock
