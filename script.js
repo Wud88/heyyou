@@ -1,4 +1,4 @@
-const correctCode = "1947"; // change this if you want
+const correctCode = "2821"; // change this if you want
 
 const inputs = document.querySelectorAll(".digit");
 const btn = document.getElementById("unlockBtn");
